@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Penyewaan</title>
+    <link rel="stylesheet" href="style3.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+
+    <nav class="navbar">
+        <span class="navbar-brand">Katalog Penyewaan</span>
+        <ul>
+            <li><a href="#home-section" class="active" id="nav-home">katalog penyewaan</a></li>
+            <li><a href="#about-section" id="nav-about">about us
+
+            </a></li>
+            <li><a href="#contact-section" id="nav-contact">Contact</a></li>
+        </ul>
+        <a href="index.html" class="btn-back">← Back</a>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section class="section" id="home-section">
+        <div class="content-box">
+            <div class="tag-row">
+                <span class="tag">Rental Kendaraan Samping UMY</span>
+            </div>
+            <h1>Rental<span>Kendaraan</span><br>Samping UMY</h1>
+            <p>Bantul, Yogyakarta</p>
+            <img src="profile.jpg" alt="Rental Kendaraan" class="profile-img">
+            <img src="scoopy.jpg" alt="Rental Kendaraan" class="profile-img">
+            <img src="beat.jpg" alt="Rental Kendaraan" class="profile-img">
+            <img src="yaris.jpg" alt="Rental Kendaraan" class="profile-img">
+            <img src="Pajero Sport.jpg" alt="Rental Kendaraan" class="profile-img">
+            <!-- Ganti dengan: <img src="profile.jpg" alt="Risma Mutia" class="profile-img"> -->
+        </div>
+        <div class="scroll-hint">
+            <span>Scroll</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about-section">
+        <div class="content-box">
+            <h1>About <span>Us</span></h1>
+            <div class="about-card">
+                Rental Kendaraan Samping UMY merupakan perusahaan yang bergerak dibidang transportasi sejak tahun 2019. Dengan pilihan yang sangat beragam, Rental Kendaraan Samping UMY sangat amat dapat diandalkan untuk urusan kendaraan. YUK SEGERA RENTAL DI RENTAL KENDARAAN SAMPING UMY!
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section" id="contact-section">
+        <div class="content-box">
+            <h1>Contact <span style="color:var(--accent)">Me</span></h1>
+            <p>Mari terhubung — PILIH DAN BOOKING KENDARAAN FAVORITE MU SEKARANG JUGA!</p>
+
+            <div class="contact-card">
+                <div class="contact-row">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <a href="mailto:rentalsampingumy@gmail.com">rentalsampingumy@gmail.com</a>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://www.instagram.com/rsmamutiaa" target="_blank" class="social-icon" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://github.com/rismamutia" target="_blank" class="social-icon" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/risma-mutia-076b7838a" target="_blank" class="social-icon" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div style="margin-top:2.5rem">
+                <a href="index.html" class="btn-back">← Kembali ke Landing Page</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Highlight active nav on scroll
+        const sections = document.querySelectorAll('.section');
+        const navLinks = {
+            'home-section': document.getElementById('nav-home'),
+            'about-section': document.getElementById('nav-about'),
+            'contact-section': document.getElementById('nav-contact'),
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    Object.values(navLinks).forEach(l => l.classList.remove('active'));
+                    const link = navLinks[entry.target.id];
+                    if (link) link.classList.add('active');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        sections.forEach(s => observer.observe(s));
+    </script>
+
+</body>
+</html>
